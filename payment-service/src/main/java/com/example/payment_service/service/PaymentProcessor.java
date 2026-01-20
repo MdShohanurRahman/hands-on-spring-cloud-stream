@@ -7,17 +7,25 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.UUID;
 
+/**
+ * Service for processing payments.
+ */
 @Service
 public class PaymentProcessor {
+    /**
+     * Processes a payment for the given order event.
+     * @param order OrderCreatedEvent
+     * @return PaymentStatusEvent with result
+     */
     public PaymentStatusEvent processPayment(OrderCreatedEvent order) {
         // Simulate payment logic (success unless amount is negative for demo)
-        boolean success = order.amount != null && order.amount > 0;
+        boolean success = order.getAmount() != null && order.getAmount() > 0;
         PaymentStatusEvent result = new PaymentStatusEvent();
-        result.orderId = order.orderId;
-        result.txnId = UUID.randomUUID().toString();
-        result.processedAt = Instant.now();
-        result.status = success ? "PAID" : "FAILED";
-        result.reason = success ? null : "Invalid amount";
+        result.setOrderId(order.getOrderId());
+        result.setTxnId(UUID.randomUUID().toString());
+        result.setProcessedAt(Instant.now());
+        result.setStatus(success ? "PAID" : "FAILED");
+        result.setReason(success ? null : "Invalid amount");
         return result;
     }
 }

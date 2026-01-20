@@ -8,6 +8,9 @@ import lombok.Setter;
 
 import java.time.Instant;
 
+/**
+ * JPA entity for outbox events.
+ */
 @Entity
 @Table(name = "outbox_events")
 @Setter
@@ -15,12 +18,17 @@ import java.time.Instant;
 @NoArgsConstructor
 @AllArgsConstructor
 public class OutboxEvent {
+    /** Event ID */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    /** Event type */
     private String eventType;
+    /** Event payload (JSON) */
     @Column(columnDefinition = "TEXT")
     private String payload;
+    /** Event creation timestamp */
     private Instant createdAt;
+    /** Whether the event has been sent */
     private boolean sent;
 }

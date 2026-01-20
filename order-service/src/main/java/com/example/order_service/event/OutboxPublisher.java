@@ -10,6 +10,12 @@ import org.springframework.stereotype.Component;
 
 import java.util.function.Supplier;
 
+/**
+ * Publishes outbox events to the message stream.
+ * Handles marking events as sent and building the message payload.
+ *
+ * Note: For demo purposes. In production, consider error handling and batch processing.
+ */
 @Component
 @Slf4j
 public class OutboxPublisher {
@@ -19,13 +25,10 @@ public class OutboxPublisher {
         this.outboxRepo = outboxRepo;
     }
 
-    /*
-    instead of Supplier, you can use StreamBridge directly:
-    @Autowired
-    StreamBridge streamBridge;
-    streamBridge.send("orderCreated-out-0",eventPayload);
-    */
-
+    /**
+     * Supplier bean for order-created events. Publishes the first unsent event if available.
+     * @return Message<String> with event payload and headers, or null if no event is pending.
+     */
     @Bean
     public Supplier<Message<String>> orderCreatedSupplier() {
         return () -> {
@@ -42,14 +45,11 @@ public class OutboxPublisher {
                         .setHeader("key", event.getId())
                         .build();
             }
+            log.debug("No pending outbox events to publish.");
             return null;
         };
     }
 
-    /*
-    Optionally, use @Scheduled fixedRate for batch publishing
-    @Scheduled(fixedRate = 3000)
-    public void publishPendingEvents() {
-        // Optionally trigger the Supplier bean above or publish events in batch
-    }*/
+    // TODO: Optionally, implement batch publishing using @Scheduled(fixedRate = 3000)
+    // public void publishPendingEvents() { ... }
 }

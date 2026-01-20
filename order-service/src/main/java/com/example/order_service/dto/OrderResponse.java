@@ -2,19 +2,27 @@ package com.example.order_service.dto;
 
 import lombok.*;
 
-import java.math.BigDecimal;
 import java.time.Instant;
 
+/**
+ * DTO for order response.
+ */
 @Setter
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
 public class OrderResponse {
-    public Long id;
-    public String userId;
-    public Double amount;
-    public String currency;
-    public String status;
-    public Instant createdAt;
+    /** Order ID */
+    private Long id;
+    /** User ID */
+    private String userId;
+    /** Order amount */
+    private Double amount;
+    /** Currency code */
+    private String currency;
+    /** Order status */
+    private String status;
+    /** Order creation timestamp */
+    private Instant createdAt;
 }

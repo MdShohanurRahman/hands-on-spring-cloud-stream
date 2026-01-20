@@ -1,11 +1,21 @@
 package com.example.payment_service.event;
 
-import java.time.Instant;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
+/**
+ * Event representing an order creation.
+ */
+@Setter
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class OrderCreatedEvent {
-    public Long orderId;
-    public String userId;
-    public Double amount;
-    public String currency;
-    public Instant createdAt;
+    private Long orderId;
+    private String userId;
+    private Double amount;
+    private String currency;
+    private java.time.Instant createdAt;
 }

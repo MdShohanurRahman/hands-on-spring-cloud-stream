@@ -8,6 +8,9 @@ import lombok.Setter;
 
 import java.time.Instant;
 
+/**
+ * JPA entity for orders.
+ */
 @Entity
 @Table(name = "orders")
 @Setter
@@ -15,13 +18,19 @@ import java.time.Instant;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Order {
+    /** Order ID */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    /** User ID */
     private String userId;
+    /** Order amount */
     private Double amount;
+    /** Currency code */
     private String currency;
+    /** Order creation timestamp */
     private Instant createdAt;
-    private String status; // e.g. PENDING, PAID, FAILED
+    /** Order status (e.g. PENDING, PAID, FAILED) */
+    private String status;
 }

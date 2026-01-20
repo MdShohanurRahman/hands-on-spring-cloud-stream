@@ -1,0 +1,31 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: payment-service
+  cloud:
+    function:
+      definition: orderCreated
+    stream:
+      bindings:
+        orderCreated-in-0:
+          destination: order-created
+          group: payments
+          consumer:
+            max-attempts: 3
+            back-off-initial-interval: 1000  # ms
+            back-off-max-interval: 5000
+            default-retryable: true
+        orderCreated-out-0:
+          destination: payment-status
+          producer:
+            partition-key-expression: headers['key']
+      kafka:
+        binder:
+          brokers: localhost:9092
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

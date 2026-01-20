@@ -1,0 +1,32 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/kafka_streams
+    username: admin
+    password: admin
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+  cloud:
+    function:
+      definition: orderCreatedSupplier
+    stream:
+      bindings:
+        orderCreatedSupplier-out-0:
+          destination: order-created
+          producer:
+            partition-key-expression: headers['key']
+      kafka:
+        binder:
+          brokers: localhost:9092
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

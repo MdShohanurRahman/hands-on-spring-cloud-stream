@@ -1,7 +1,5 @@
 package com.example.payment_service.event;
 
-import java.time.Instant;
-
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,5 +17,5 @@ public class PaymentStatusEvent {
     private String status; // e.g. PAID, FAILED
     private String txnId;
     private String reason;
-    private Instant processedAt;
+    private String processedAt;
 }

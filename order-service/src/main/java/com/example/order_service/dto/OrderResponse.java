@@ -1,8 +1,10 @@
 package com.example.order_service.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 
 /**
  * DTO for order response.
@@ -24,5 +26,6 @@ public class OrderResponse {
     /** Order status */
     private String status;
     /** Order creation timestamp */
-    private Instant createdAt;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime createdAt;
 }

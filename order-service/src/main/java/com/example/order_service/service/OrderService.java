@@ -2,6 +2,7 @@ package com.example.order_service.service;
 
 import com.example.order_service.entity.Order;
 import com.example.order_service.entity.OutboxEvent;
+import com.example.order_service.event.OrderCreatedEvent;
 import com.example.order_service.repository.OrderRepository;
 import com.example.order_service.repository.OutboxEventRepository;
 import com.example.order_service.dto.OrderRequest;
@@ -14,6 +15,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 /**
@@ -45,23 +48,32 @@ public class OrderService {
      */
     @Transactional
     public OrderResponse createOrder(OrderRequest request) {
-        // 1. Create and persist the order
+        // Create and persist the order
         Order order = new Order();
         order.setUserId(request.getUserId());
         order.setAmount(request.getAmount());
         order.setCurrency(request.getCurrency());
-        order.setCreatedAt(Instant.now());
+        order.setCreatedAt(LocalDateTime.now());
         order.setStatus("PENDING");
         order = orderRepo.save(order);
 
-        // 2. Create and persist the outbox event (as JSON)
+        // Create and persist the outbox event (as JSON)
         try {
-            String eventJson = objectMapper.writeValueAsString(request);
+            OrderCreatedEvent orderCreatedEvent = new OrderCreatedEvent();
+            orderCreatedEvent.setOrderId(order.getId());
+            orderCreatedEvent.setUserId(order.getUserId());
+            orderCreatedEvent.setAmount(order.getAmount());
+            orderCreatedEvent.setCurrency(order.getCurrency());
+            orderCreatedEvent.setCreatedAt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+            orderCreatedEvent.setStatus("PENDING");
+
+            String eventJson = objectMapper.writeValueAsString(orderCreatedEvent);
             OutboxEvent event = new OutboxEvent();
             event.setEventType("OrderCreated");
             event.setPayload(eventJson);
-            event.setCreatedAt(Instant.now());
+            event.setCreatedAt(LocalDateTime.now());
             event.setSent(false);
+
             outboxRepo.save(event);
         } catch (JsonProcessingException ex) {
             logger.error("Failed to serialize OrderCreatedEvent for orderId {}", order.getId(), ex);

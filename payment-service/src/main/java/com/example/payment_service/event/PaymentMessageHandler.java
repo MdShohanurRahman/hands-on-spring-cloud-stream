@@ -8,8 +8,6 @@ import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Component;
 import java.util.function.Function;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * Handles incoming order-created events and publishes payment status events.
@@ -32,6 +30,7 @@ public class PaymentMessageHandler {
     public Function<Message<String>, Message<String>> orderCreated() {
         return message -> {
             try {
+                log.info("Received order-created event: {}", message.getPayload());
                 String payload = message.getPayload();
                 // Deserialize incoming order event
                 OrderCreatedEvent order = objectMapper.readValue(payload, OrderCreatedEvent.class);

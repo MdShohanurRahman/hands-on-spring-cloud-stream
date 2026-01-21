@@ -13,20 +13,21 @@ import java.util.function.Supplier;
 /**
  * Publishes outbox events to the message stream.
  * Handles marking events as sent and building the message payload.
- *
+ * <p>
  * Note: For demo purposes. In production, consider error handling and batch processing.
  */
 @Component
 @Slf4j
-public class OutboxPublisher {
+public class OrderEventPublisher {
     private final OutboxEventRepository outboxRepo;
 
-    public OutboxPublisher(OutboxEventRepository outboxRepo) {
+    public OrderEventPublisher(OutboxEventRepository outboxRepo) {
         this.outboxRepo = outboxRepo;
     }
 
     /**
      * Supplier bean for order-created events. Publishes the first unsent event if available.
+     *
      * @return Message<String> with event payload and headers, or null if no event is pending.
      */
     @Bean

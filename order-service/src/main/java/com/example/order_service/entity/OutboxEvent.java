@@ -1,12 +1,13 @@
 package com.example.order_service.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
 /**
  * JPA entity for outbox events.
@@ -28,7 +29,8 @@ public class OutboxEvent {
     @Column(columnDefinition = "TEXT")
     private String payload;
     /** Event creation timestamp */
-    private Instant createdAt;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime createdAt;
     /** Whether the event has been sent */
     private boolean sent;
 }

@@ -10,21 +10,26 @@ spring:
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: create-drop
     show-sql: true
   cloud:
     function:
-      definition: orderCreatedSupplier
+      definition: orderCreatedSupplier;paymentStatus
     stream:
       bindings:
         orderCreatedSupplier-out-0:
           destination: order-created
           producer:
             partition-key-expression: headers['key']
+            poller:
+              fixed-delay: 3000
+        paymentStatus-in-0:
+          destination: payment-status
+          group: order-status-updater
       kafka:
         binder:
-          brokers: localhost:9092
-
+          brokers: localhost:9094
+          auto-create-topics: true
 management:
   endpoints:
     web:

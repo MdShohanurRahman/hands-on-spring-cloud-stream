@@ -22,7 +22,7 @@ spring:
             partition-key-expression: headers['key']
       kafka:
         binder:
-          brokers: localhost:9092
+          brokers: localhost:9094
 
 management:
   endpoints:

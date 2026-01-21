@@ -1,12 +1,13 @@
 package com.example.order_service.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
 /**
  * JPA entity for orders.
@@ -30,7 +31,8 @@ public class Order {
     /** Currency code */
     private String currency;
     /** Order creation timestamp */
-    private Instant createdAt;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime createdAt;
     /** Order status (e.g. PENDING, PAID, FAILED) */
     private String status;
 }

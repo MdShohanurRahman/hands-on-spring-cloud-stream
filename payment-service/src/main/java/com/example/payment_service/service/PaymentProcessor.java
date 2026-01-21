@@ -5,6 +5,8 @@ import com.example.payment_service.event.PaymentStatusEvent;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 /**
@@ -23,7 +25,7 @@ public class PaymentProcessor {
         PaymentStatusEvent result = new PaymentStatusEvent();
         result.setOrderId(order.getOrderId());
         result.setTxnId(UUID.randomUUID().toString());
-        result.setProcessedAt(Instant.now());
+        result.setProcessedAt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
         result.setStatus(success ? "PAID" : "FAILED");
         result.setReason(success ? null : "Invalid amount");
         return result;
